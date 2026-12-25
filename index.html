@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10202e">
+<title>Fikir Arenası</title>
+<meta name="description" content="PDF'ini ders çalışma oyununa çevir: haritada ilerle, konuyu dinle, soruları bilerek savaşı kazan.">
+<meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fikir Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="icon" type="image/png" href="./simge-192.png"><link rel="apple-touch-icon" href="./simge-180.png"><link rel="manifest" href="./manifest.webmanifest">
+  <script type="module" crossorigin src="./assets/index-CgvXr7xL.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/preload-helper-DVGy2Y_0.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-BtK3I4mG.css">
+</head>
+<body data-mod="dersler" data-faz="" data-ar="kampus">
+<header id="ust">
+  <button type="button" id="geri" aria-label="Geri" hidden></button>
+  <div id="ust-ad"><h1 id="baslik">Fikir Arenası</h1><b id="durak-ad"></b><div id="adimlar" role="img" hidden></div></div>
+  <span id="toplam" hidden></span><span id="para" role="img"></span>
+  <button type="button" id="snd" aria-pressed="true" aria-label="Ses"></button>
+</header>
+<div id="arena">
+  <div id="stage" role="img" aria-label="Savaşçıların bulunduğu arena"></div>
+  <div id="hud" aria-hidden="true"><div><canvas id="hka"></canvas><div><div class="hp"><u id="iza"></u><i id="hpa"></i></div><b id="na"></b></div></div><div><div><div class="hp"><u id="izb"></u><i id="hpb"></i></div><b id="nb"></b></div><canvas id="hkb"></canvas></div></div>
+  <div id="komboa" class="kombo" aria-hidden="true"><b></b>VURUŞ</div><div id="kombob" class="kombo" aria-hidden="true"><b></b>VURUŞ</div>
+</div>
+<main>
+<section id="s-dersler" aria-label="Dersler">
+  <div class="wrap">
+    <div class="ben"><div><b id="ben-ad"></b><small id="ben-alt"></small></div><button type="button" id="ben-duzen">Karakterini düzenle</button></div>
+    <div id="ben-sandik" class="sandiklar"></div>
+    <p id="err" class="uyari" role="alert" hidden></p>
+    <div id="devam"></div>
+    <div id="bugun"></div>
+    <h2 class="ara-baslik">Derslerin</h2>
+    <input type="search" id="ders-ara" placeholder="Ders ya da konu ara" aria-label="Ders ya da konu ara" autocomplete="off" hidden>
+    <ul id="dersler"></ul>
+    <p id="ders-yok" class="sm" hidden>Bu adla ders ya da konu yok.</p>
+    <p class="sm" id="bilgi">PDF'in metni bu cihazda çıkarılır. Metin ya da fotoğraflar ders hazırlaması için seçtiğin yapay zekâya gider ve kullanım hakkından düşer. Özel bilgi içeren dosya yükleme.</p>
+  </div>
+  <div class="alt ikili"><button type="button" id="fotola">Fotoğraf çek</button><button type="button" id="yukle" class="ana">PDF yükle</button></div>
+  <input type="file" id="dosya" accept="application/pdf,.pdf" multiple hidden aria-label="PDF seç">
+  <input type="file" id="foto" accept="image/*" multiple hidden aria-label="Not fotoğrafı seç">
+</section>
+<section id="s-harita" aria-label="Harita" hidden>
+  <div id="harita"></div>
+  <div class="alt kart" id="kart"><div><small id="kart-no"></small><b id="kart-ad"></b><span id="kart-ozet"></span></div><button type="button" id="git" class="ana"></button><div id="kart-calis" hidden><button type="button" id="kart-not">Cep notu</button><button type="button" id="kart-hatirla">Hatırla</button><button type="button" id="kart-kart">Kartlar</button><button type="button" id="kart-esles">Eşleştir</button><button type="button" id="kart-bosluk">Boşluk doldur</button><button type="button" id="kart-sira" hidden>Sıraya diz</button></div></div>
+</section>
+<section id="s-durak" aria-label="Durak" hidden><div id="panel"></div></section>
+<section id="s-defter" aria-label="Defter" hidden><div class="wrap ic">
+  <h2 class="buyuk">Defterim</h2><p class="sm">Yanıldığın noktalar burada birikir. Savaşta doğru cevaplayınca silinir.</p><div id="hafta" hidden></div><div id="bilgim" hidden><h3>Ne kadar yerleşti?</h3><p class="aciklik"><span class="saglam">Sağlam</span><span class="ogren">Öğreniyorsun</span><span class="zayif">Tekrar ister</span></p><div id="bilgim-ic"></div><p class="sm">Üç ayrı günde bildiğin soru sağlam sayılır.</p></div><div id="yanlislar"></div><div id="rozetler" hidden><h3>Rozetler</h3><div id="rozet-ic"></div></div>
+</div></section>
+<section id="s-magaza" aria-label="Mağaza" hidden><div class="wrap ic">
+  <div class="dukkan"><h2 class="tabela">Mağaza</h2>
+    <div class="esnaf"><canvas id="mag-esnaf" aria-hidden="true"></canvas><p class="esnaf-soz"><b id="mag-soz"></b><span id="mag-sure"></span></p></div>
+    <div id="mag-raf" class="tezgah" role="group" aria-label="Raftaki eşyalar"></div>
+    <button type="button" id="mag-yenile"></button>
+  </div>
+  <h3 class="ara-baslik">Kuşandıkların</h3><div id="mag-yuva" class="yuvalar"></div><div id="mag-liste"></div>
+  <details class="oranlar"><summary>Rafa gelme şansı</summary><ul id="mag-oran"></ul></details>
+</div></section>
+<section id="s-karakter" aria-label="Karakterim" hidden>
+  <div class="podyum"><div><i class="isinlar" aria-hidden="true"></i><canvas id="kar-cv" aria-hidden="true"></canvas></div><div><h2 id="kar-ad"></h2><p class="sm" id="kar-bilgi"></p><div id="kar-yuva" class="yuvalar kucuk-yuva"></div><button type="button" id="kar-degis">Yüzü ve saçı değiştir</button></div></div>
+  <div class="wrap"><div id="kar-sandik" class="sandiklar"></div><h2 class="ara-baslik">Dolabın</h2><p class="sm" id="kar-sayi"></p></div>
+  <div id="kar-yer" class="secenek kayar" role="group" aria-label="Kıyafet yeri"></div><div class="wrap"><div id="kar-parca"></div></div>
+</section>
+<section id="s-yarat" aria-label="Karakter oluşturma" hidden>
+  <div id="yarat-sahne"><i class="isinlar" aria-hidden="true"></i><i class="benek" aria-hidden="true"></i><div id="yarat-isim" aria-hidden="true"></div><canvas id="yarat-cv" aria-hidden="true"></canvas>
+    <h2 id="yarat-baslik"></h2>
+    <div class="levha"><input id="yarat-ad" aria-label="Karakterinin adı" maxlength="14" autocomplete="off" enterkeyhint="done" placeholder="Adını yaz"><button type="button" id="yarat-zar" aria-label="Rastgele karakter"></button></div></div>
+  <div id="yarat-sekme" role="group" aria-label="Bölüm"></div>
+  <div id="yarat-kaydir"><div class="wrap"><p class="sm" id="yarat-alt"></p><div id="yarat-sec"></div></div></div>
+  <div class="yarat-son"><p id="yarat-hata" class="uyari" role="alert" hidden></p><div class="dugmeler"><button type="button" id="yarat-vaz">Vazgeç</button><button type="button" id="yarat-bitir" class="ana"></button></div></div>
+</section>
+<section id="s-savas" aria-label="Rakipler" hidden><div class="wrap ic">
+  <h2 class="buyuk">Rakipler</h2><p class="sm">Duraklarda karşına çıkanlar. Kendi rakibini de ekleyebilirsin.</p>
+  <ul id="ozs"></ul>
+  <div id="mk"><h2 id="mkb">Yeni rakip</h2>
+    <div id="kust"><canvas id="kp" aria-hidden="true"></canvas><label for="kad">Adı<input id="kad" maxlength="14" autocomplete="off" placeholder="Örn. Emre"></label></div>
+    <div id="kg"></div><p id="kerr" class="uyari" role="alert" hidden></p><button id="ks" type="button" class="ana">Rakibi ekle</button><button id="kv" type="button" hidden>Vazgeç</button>
+  </div>
+  <p class="sm" id="sakla">Dersler ve savaşçılar bu bilgisayarda, data/arena.json dosyasında saklanır.</p>
+</div></section>
+</main>
+<dialog id="elle" aria-labelledby="elle-ad"></dialog>
+<dialog id="yuk" aria-labelledby="yuk-ad"><h2 id="yuk-ad"></h2><div id="yuk-ic"></div></dialog>
+<dialog id="not" class="cekmece" aria-labelledby="not-ad"></dialog>
+<dialog id="esya" class="cekmece" aria-labelledby="esya-ad"></dialog>
+<dialog id="sandik" aria-labelledby="sandik-ad"></dialog>
+<p id="bildirim" role="status" hidden></p>
+<nav id="menu" aria-label="Ana menü">
+  <button type="button" data-t="ders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>Dersler</button>
+  <button type="button" data-t="magaza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1.500-5h13L20 9M4 9a2.700 2.700 0 005.300 0 2.700 2.700 0 005.400 0A2.700 2.700 0 0020 9M5.500 12v8h13v-8M10 20v-5h4v5"/></svg>Mağaza</button>
+  <button type="button" data-t="karakter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l-5 3 2 4 2-1v10h8V10l2 1 2-4-5-3a3 3 0 01-6 0z"/></svg>Karakterim</button>
+  <button type="button" data-t="defter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 01-2-2V5a2 2 0 012-2zM8 3v18M12 8h4M12 12h4"/></svg>Defter</button>
+  <button type="button" data-t="savas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11a4 4 0 100-8 4 4 0 000 8zM4 21c0-5 3.500-7 8-7s8 2 8 7"/></svg>Rakipler</button>
+</nav>
+</body>
+</html>
