@@ -7,11 +7,12 @@
 <title>Fikir Arenası</title>
 <meta name="description" content="PDF'ini ders çalışma oyununa çevir: haritada ilerle, konuyu dinle, soruları bilerek savaşı kazan.">
 <meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' data: blob: https://openrouter.ai; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fikir Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="icon" type="image/png" href="./simge-192.png"><link rel="apple-touch-icon" href="./simge-180.png"><link rel="manifest" href="./manifest.webmanifest">
-  <script type="module" crossorigin src="./assets/index-CQRSDIr5.js"></script>
+  <script type="module" crossorigin src="./assets/index-Cgh6ao2K.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-DVGy2Y_0.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-5Q78PLYw.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-DCZqpyzE.css">
 </head>
 <body data-mod="dersler" data-faz="" data-ar="kampus">
 <header id="ust">
@@ -30,6 +31,7 @@
   <div class="wrap">
     <div class="ben"><div><b id="ben-ad"></b><small id="ben-alt"></small></div><button type="button" id="ben-duzen">Karakterini düzenle</button></div>
     <div id="ben-sandik" class="sandiklar"></div>
+    <div id="bagla" hidden></div>
     <p id="err" class="uyari" role="alert" hidden></p>
     <div id="devam"></div>
     <div id="bugun"></div>
@@ -54,6 +56,7 @@
   <h2 class="buyuk">Defterim</h2><p class="sm">Yanıldığın noktalar burada birikir. Savaşta doğru cevaplayınca silinir.</p><div id="hafta" hidden></div><div id="bilgim" hidden><h3>Ne kadar yerleşti?</h3><p class="aciklik"><span class="saglam">Sağlam</span><span class="ogren">Öğreniyorsun</span><span class="zayif">Tekrar ister</span></p><div id="bilgim-ic"></div><p class="sm">Üç ayrı günde bildiğin soru sağlam sayılır.</p></div><div id="yanlislar"></div><div id="rozetler" hidden><h3>Rozetler</h3><div id="rozet-ic"></div></div>
   <div id="kayitlar"><h3>Kayıtların</h3>
   <p class="sm" id="sakla">Dersler ve savaşçılar bu bilgisayarda, data/arena.json dosyasında saklanır.</p>
+  <div id="bag-durum" hidden></div>
   <div class="ikili"><button type="button" id="yedek-al">Yedek al</button><button type="button" id="yedek-yukle">Yedekten yükle</button></div></div>
 </div></section>
 <section id="s-magaza" aria-label="Mağaza" hidden><div class="wrap ic">
@@ -72,11 +75,12 @@
   <div id="kar-yer" class="secenek kayar" role="group" aria-label="Kıyafet yeri"></div><div id="kar-taki" class="secenek kayar" role="group" aria-label="Takı yeri"></div><div class="wrap"><details id="kar-oz" hidden></details><div id="kar-parca"></div></div>
 </section>
 <section id="s-yarat" aria-label="Karakter oluşturma" hidden>
+  <div id="yarat-cins" hidden><h2 class="buyuk">Kahramanın kim olsun?</h2><p class="sm">Sonradan değiştirebilirsin.</p><div id="cins-sec" role="group" aria-label="Kahramanın"></div><button type="button" id="yarat-yedek" class="duz-b" hidden>Yedeğim var, dosyadan yükle</button></div>
   <div id="yarat-sahne"><i class="isinlar" aria-hidden="true"></i><i class="benek" aria-hidden="true"></i><div id="yarat-isim" aria-hidden="true"></div><canvas id="yarat-cv" aria-hidden="true"></canvas>
     <h2 id="yarat-baslik"></h2>
     <div class="levha"><input id="yarat-ad" aria-label="Karakterinin adı" maxlength="14" autocomplete="off" enterkeyhint="done" placeholder="Adını yaz"><button type="button" id="yarat-zar" aria-label="Rastgele karakter"></button></div></div>
   <div id="yarat-sekme" role="group" aria-label="Bölüm"></div>
-  <div id="yarat-kaydir"><div class="wrap"><p class="sm" id="yarat-alt"></p><div id="yarat-sec"></div><button type="button" id="yarat-yedek" class="duz-b" hidden>Yedeğim var, dosyadan yükle</button></div></div>
+  <div id="yarat-kaydir"><div class="wrap"><p class="sm" id="yarat-alt"></p><div id="yarat-sec"></div></div></div>
   <div class="yarat-son"><p id="yarat-hata" class="uyari" role="alert" hidden></p><div class="dugmeler"><button type="button" id="yarat-vaz">Vazgeç</button><button type="button" id="yarat-bitir" class="ana"></button></div></div>
 </section>
 <section id="s-savas" aria-label="Rakipler" hidden><div class="wrap ic">
