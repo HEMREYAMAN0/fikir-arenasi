@@ -9,9 +9,9 @@
 <meta name="robots" content="noindex">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fikir Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="icon" type="image/png" href="./simge-192.png"><link rel="apple-touch-icon" href="./simge-180.png"><link rel="manifest" href="./manifest.webmanifest">
-  <script type="module" crossorigin src="./assets/index-8vGWRLYq.js"></script>
+  <script type="module" crossorigin src="./assets/index-DLx_NaoP.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-DVGy2Y_0.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-RPgdqvVe.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-8H6rXMgg.css">
 </head>
 <body data-mod="dersler" data-faz="" data-ar="kampus">
 <header id="ust">
@@ -37,10 +37,12 @@
     <input type="search" id="ders-ara" placeholder="Ders ya da konu ara" aria-label="Ders ya da konu ara" autocomplete="off" hidden>
     <ul id="dersler"></ul>
     <p id="ders-yok" class="sm" hidden>Bu adla ders ya da konu yok.</p>
+    <button type="button" id="dosyadan">Dosyadan ders aç</button>
     <p class="sm" id="bilgi">PDF'in metni bu cihazda çıkarılır. Metin ya da fotoğraflar ders hazırlaması için seçtiğin yapay zekâya gider ve kullanım hakkından düşer. Özel bilgi içeren dosya yükleme.</p>
   </div>
   <div class="alt ikili"><button type="button" id="fotola">Fotoğraf çek</button><button type="button" id="yukle" class="ana">PDF yükle</button></div>
   <input type="file" id="dosya" accept="application/pdf,.pdf" multiple hidden aria-label="PDF seç">
+  <input type="file" id="yedek-dosya" accept="application/json,.json,text/plain" hidden aria-label="Ders ya da yedek dosyası seç">
   <input type="file" id="foto" accept="image/*" multiple hidden aria-label="Not fotoğrafı seç">
 </section>
 <section id="s-harita" aria-label="Harita" hidden>
@@ -50,6 +52,9 @@
 <section id="s-durak" aria-label="Durak" hidden><div id="panel"></div></section>
 <section id="s-defter" aria-label="Defter" hidden><div class="wrap ic">
   <h2 class="buyuk">Defterim</h2><p class="sm">Yanıldığın noktalar burada birikir. Savaşta doğru cevaplayınca silinir.</p><div id="hafta" hidden></div><div id="bilgim" hidden><h3>Ne kadar yerleşti?</h3><p class="aciklik"><span class="saglam">Sağlam</span><span class="ogren">Öğreniyorsun</span><span class="zayif">Tekrar ister</span></p><div id="bilgim-ic"></div><p class="sm">Üç ayrı günde bildiğin soru sağlam sayılır.</p></div><div id="yanlislar"></div><div id="rozetler" hidden><h3>Rozetler</h3><div id="rozet-ic"></div></div>
+  <div id="kayitlar"><h3>Kayıtların</h3>
+  <p class="sm" id="sakla">Dersler ve savaşçılar bu bilgisayarda, data/arena.json dosyasında saklanır.</p>
+  <div class="ikili"><button type="button" id="yedek-al">Yedek al</button><button type="button" id="yedek-yukle">Yedekten yükle</button></div></div>
 </div></section>
 <section id="s-magaza" aria-label="Mağaza" hidden><div class="wrap ic">
   <div class="dukkan"><h2 class="tabela">Mağaza</h2>
@@ -70,7 +75,7 @@
     <h2 id="yarat-baslik"></h2>
     <div class="levha"><input id="yarat-ad" aria-label="Karakterinin adı" maxlength="14" autocomplete="off" enterkeyhint="done" placeholder="Adını yaz"><button type="button" id="yarat-zar" aria-label="Rastgele karakter"></button></div></div>
   <div id="yarat-sekme" role="group" aria-label="Bölüm"></div>
-  <div id="yarat-kaydir"><div class="wrap"><p class="sm" id="yarat-alt"></p><div id="yarat-sec"></div></div></div>
+  <div id="yarat-kaydir"><div class="wrap"><p class="sm" id="yarat-alt"></p><div id="yarat-sec"></div><button type="button" id="yarat-yedek" class="duz-b" hidden>Yedeğim var, dosyadan yükle</button></div></div>
   <div class="yarat-son"><p id="yarat-hata" class="uyari" role="alert" hidden></p><div class="dugmeler"><button type="button" id="yarat-vaz">Vazgeç</button><button type="button" id="yarat-bitir" class="ana"></button></div></div>
 </section>
 <section id="s-savas" aria-label="Rakipler" hidden><div class="wrap ic">
@@ -80,7 +85,6 @@
     <div id="kust"><canvas id="kp" aria-hidden="true"></canvas><label for="kad">Adı<input id="kad" maxlength="14" autocomplete="off" placeholder="Örn. Emre"></label></div>
     <div id="kg"></div><p id="kerr" class="uyari" role="alert" hidden></p><button id="ks" type="button" class="ana">Rakibi ekle</button><button id="kv" type="button" hidden>Vazgeç</button>
   </div>
-  <p class="sm" id="sakla">Dersler ve savaşçılar bu bilgisayarda, data/arena.json dosyasında saklanır.</p>
 </div></section>
 </main>
 <dialog id="elle" aria-labelledby="elle-ad"></dialog>
