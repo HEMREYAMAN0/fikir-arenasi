@@ -6,7 +6,7 @@ async function doldur(html) {
   const k = await caches.open(AD), L = parcalar(html);
   await Promise.all(L.map(async u => { if (await k.match(u)) return; const r = await fetch(u); if (r.ok) { if (u.endsWith('.css')) { const css = await r.clone().text(); await Promise.all([...css.matchAll(/url\((?:\.\/)?([\w.-]+\.woff2)\)/g)].map(async m => { const f = new URL('assets/' + m[1], KOK).href; if (!(await k.match(f))) await k.add(f); })); } await k.put(u, r); } }));
   // eski sürümün büyük dosyaları yer tutmasın
-  for (const q of await k.keys()) if (/\/assets\/index-[\w-]+\.(js|css)$/.test(q.url) && !L.includes(q.url)) await k.delete(q);
+  for (const q of await k.keys()) if (/\/assets\/(index|motor)-[\w-]+\.(js|css)$/.test(q.url) && !L.includes(q.url)) await k.delete(q);
 }
 async function sayfa() {
   const k = await caches.open(AD), ag = fetch(KOK, { cache: 'no-cache' }).then(async r => { if (!r.ok) throw new Error(String(r.status)); await k.put(KOK, r.clone()); doldur(await r.clone().text()).catch(() => {}); return r; });
