@@ -10,9 +10,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' data: blob: https://generativelanguage.googleapis.com https://openrouter.ai; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fikir Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="icon" type="image/png" href="./simge-192.png"><link rel="apple-touch-icon" href="./simge-180.png"><link rel="manifest" href="./manifest.webmanifest">
-  <script type="module" crossorigin src="./assets/index-jzizSSvt.js"></script>
+  <script type="module" crossorigin src="./assets/index-DE7MDvhu.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-DVGy2Y_0.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-BARgEfR7.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-BK7GLhij.css">
 </head>
 <body data-mod="dersler" data-faz="" data-ar="kampus">
 <header id="ust">
@@ -55,19 +55,20 @@
 </section>
 <section id="s-durak" aria-label="Durak" hidden><div id="panel"></div></section>
 <section id="s-defter" aria-label="Defter" hidden><div class="wrap ic iki"><div class="kol">
-  <h2 class="buyuk">Defterim</h2><p class="sm">Yanıldığın noktalar burada birikir. Savaşta doğru cevaplayınca silinir.</p><div id="kitap-kart" hidden></div><div id="hafta" hidden></div><div id="bilgim" hidden><h3>Ne kadar yerleşti?</h3><p class="aciklik"><span class="saglam">Sağlam</span><span class="ogren">Öğreniyorsun</span><span class="zayif">Tekrar ister</span></p><div id="bilgim-ic"></div><p class="sm">Üç ayrı günde bildiğin soru sağlam sayılır.</p></div><div id="yanlislar"></div></div><div class="kol"><div id="rozetler" hidden><h3>Rozetler</h3><div id="rozet-ic"></div></div>
+  <div id="ev-defter"></div><div id="kitap-kart" hidden></div><div id="hafta" hidden></div><div id="bilgim" hidden><h3>Ne kadar yerleşti?</h3><p class="aciklik"><span class="saglam">Sağlam</span><span class="ogren">Öğreniyorsun</span><span class="zayif">Tekrar ister</span></p><div id="bilgim-ic"></div><p class="sm">Üç ayrı günde bildiğin soru sağlam sayılır.</p></div><div id="yanlislar"></div></div><div class="kol"><div id="rozetler" hidden><h3>Rozetler</h3><div id="rozet-ic"></div></div>
   <div id="kayitlar"><h3>Kayıtların</h3>
   <p class="sm" id="sakla">Dersler ve savaşçılar bu bilgisayarda, data/arena.json dosyasında saklanır.</p>
   <div class="ikili"><button type="button" id="yedek-al">Yedek al</button><button type="button" id="yedek-yukle">Yedekten yükle</button></div></div></div>
 </div></section>
 <section id="s-magaza" aria-label="Mağaza" hidden><div class="wrap ic iki"><div class="kol">
   <div class="dukkan"><h2 class="tabela">Mağaza</h2>
-    <div class="esnaf"><canvas id="mag-esnaf" aria-hidden="true"></canvas><p class="esnaf-soz"><i class="esnaf-ad">Meşhur Çakalinyo</i><b id="mag-soz"></b><span id="mag-sure"></span></p></div>
+    <div class="dk-sahne"><div id="dk-arka"></div><canvas id="mag-esnaf" aria-hidden="true"></canvas><div id="dk-on"></div><button type="button" id="dk-zil" aria-label="Zili çal"></button><p class="esnaf-soz"><i class="esnaf-ad">Meşhur Çakalinyo</i><b id="mag-soz" role="status"></b></p></div>
+    <p class="dk-raf-bas"><b>Bugünün rafı</b><span id="mag-sure"></span></p>
     <div id="mag-raf" class="tezgah" role="group" aria-label="Raftaki eşyalar"></div>
     <button type="button" id="mag-yenile"></button>
   </div>
-  </div><div class="kol"><h3 class="ara-baslik">Takı tezgâhı</h3><p class="sm">Takılar üstünde görünür ve küçük bir özellik verir. Tezgâh rafla birlikte altı saatte bir değişir.</p><div id="mag-taki"></div>
-  <h3 class="ara-baslik">Kuşandıkların</h3><div id="mag-yuva" class="yuvalar"></div><div id="mag-liste"></div>
+  </div><div class="kol"><div class="dk-taki"><h3>Takı tezgâhı</h3><p>Takılar üstünde görünür ve küçük bir özellik verir. Rafla birlikte altı saatte bir değişir.</p><div id="mag-taki"></div></div>
+  <div class="dk-canta"><h3>Savaş çantan</h3><p>Aldığın eşyalardan üçünü buraya kuşan, savaşa onlarla çık.</p><div id="mag-yuva" class="yuvalar"></div></div><div id="mag-liste"></div>
   <details class="oranlar"><summary>Rafa gelme şansı</summary><ul id="mag-oran"></ul></details></div>
 </div></section>
 <section id="s-karakter" class="iki" aria-label="Karakterim" hidden>
@@ -85,7 +86,7 @@
   <div class="yarat-son"><p id="yarat-hata" class="uyari" role="alert" hidden></p><div class="dugmeler"><button type="button" id="yarat-vaz">Vazgeç</button><button type="button" id="yarat-bitir" class="ana"></button></div></div>
 </section>
 <section id="s-savas" aria-label="Rakipler" hidden><div class="wrap ic">
-  <h2 class="buyuk">Rakipler</h2><p class="sm">Duraklarda karşına çıkanlar. Kendi rakibini de ekleyebilirsin.</p>
+  <div id="ev-savas"></div>
   <ul id="ozs"></ul>
   <div id="mk"><h2 id="mkb">Yeni rakip</h2>
     <div id="kust"><canvas id="kp" aria-hidden="true"></canvas><label for="kad">Adı<input id="kad" maxlength="14" autocomplete="off" placeholder="Örn. Emre"></label></div>
