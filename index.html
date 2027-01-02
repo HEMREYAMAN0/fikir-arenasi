@@ -11,17 +11,18 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' data: blob: https://generativelanguage.googleapis.com https://openrouter.ai; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fikir Arenası"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="icon" type="image/png" href="./simge-192.png"><link rel="apple-touch-icon" href="./simge-180.png"><link rel="manifest" href="./manifest.webmanifest">
-  <script type="module" crossorigin src="./assets/index-BzB-iCH-.js"></script>
+  <script type="module" crossorigin src="./assets/index-CHIkLu1o.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Dl_DZoUm.js">
   <link rel="modulepreload" crossorigin href="./assets/motor-Cjhs7sq8.js">
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-DVGy2Y_0.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-0lqFBJfP.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-DBirriJu.css">
 </head>
 <body data-mod="dersler" data-faz="" data-ar="kampus">
 <div id="acilis" aria-hidden="true"><b>Fikir Arenası</b><i></i></div>
 <header id="ust">
   <button type="button" id="geri" aria-label="Geri" hidden></button>
-  <div id="ust-ad"><h1 id="baslik">Fikir Arenası</h1><b id="durak-ad"></b><div id="adimlar" role="img" hidden></div></div>
+  <button type="button" id="ust-ben" hidden><canvas id="ust-yuz" aria-hidden="true"></canvas><b></b></button>
+  <div id="ust-ad"><h1 id="baslik">Fikir Arenası</h1><span id="ust-sev" role="img" hidden><u><i></i></u><small></small></span><b id="durak-ad"></b><div id="adimlar" role="img" hidden></div></div>
   <span id="toplam" hidden></span><span id="para" role="img"></span>
   <button type="button" id="snd" aria-pressed="true" aria-label="Ses"></button>
 </header>
@@ -32,14 +33,13 @@
 </div>
 <main>
 <section id="s-dersler" aria-label="Dersler">
+  <div class="yan sol"><div id="ben-sandik" class="sandiklar"></div></div><div class="yan sag"><button type="button" id="ben-duzen" aria-label="Karakterini düzenle"><span>Dolap</span></button><button type="button" id="ben-etk" aria-label="Haftanın etkinliğine git" hidden><span>Etkinlik</span></button></div>
   <div class="wrap iki"><div class="kol">
-    <div class="ben"><div><b id="ben-ad"></b><small id="ben-alt"></small></div><button type="button" id="ben-duzen">Karakterini düzenle</button></div>
+    <div class="lobi"><p class="ben"><b id="ben-ad"></b>, <span id="ben-alt"></span></p><div id="devam"></div><div id="basla"></div></div>
     <details id="nasil"></details>
-    <div id="ben-sandik" class="sandiklar"></div>
     <p id="err" class="uyari" role="alert" hidden></p>
     <div id="yenilik"></div>
     <div id="gazete"></div>
-    <div id="devam"></div>
     <div id="bugun"></div>
     <div id="dost" role="group" aria-label="Yol arkadaşın" hidden></div>
     <div id="etkinlik" hidden></div>
@@ -111,11 +111,11 @@
 <dialog id="sandik" aria-labelledby="sandik-ad"></dialog>
 <p id="bildirim" role="status" hidden></p>
 <nav id="menu" aria-label="Ana menü">
-  <button type="button" data-t="ders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>Dersler</button>
-  <button type="button" data-t="magaza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1.500-5h13L20 9M4 9a2.700 2.700 0 005.300 0 2.700 2.700 0 005.400 0A2.700 2.700 0 0020 9M5.500 12v8h13v-8M10 20v-5h4v5"/></svg>Mağaza</button>
-  <button type="button" data-t="karakter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l-5 3 2 4 2-1v10h8V10l2 1 2-4-5-3a3 3 0 01-6 0z"/></svg>Karakterim</button>
-  <button type="button" data-t="defter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 01-2-2V5a2 2 0 012-2zM8 3v18M12 8h4M12 12h4"/></svg>Defter</button>
-  <button type="button" data-t="savas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11a4 4 0 100-8 4 4 0 000 8zM4 21c0-5 3.500-7 8-7s8 2 8 7"/></svg>Rakipler</button>
+  <button type="button" data-t="ders"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#6cc060" d="M3 8.500l8.500-3.500v19.500L3 28z"/><path fill="#f7dfa6" d="M11.500 5l9 3.500V28l-9-3.500z"/><path fill="#57b2ea" d="M20.500 8.500L29 5v19.500L20.500 28z"/><path fill="none" stroke="#c4162b" stroke-width="2.300" stroke-dasharray="2.600 3" d="M6.500 22.500c3.500-5 5.500 1 8.500-3s2-5.500 6-6"/><path fill="#e8283f" d="M23.500 15.500c-3-3.600-4.200-5.600-4.200-7.700a4.200 4.200 0 018.400 0c0 2.100-1.200 4.100-4.200 7.700z"/><circle fill="#fff" cx="23.500" cy="7.800" r="1.300" stroke="none"/></svg>Dersler</button>
+  <button type="button" data-t="magaza"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#f3cf94" d="M5 14h22v14.500H5z"/><path fill="#8b4a28" d="M17.500 18.500H24v10h-6.500z"/><path fill="#8fdcf5" d="M8 18.500h6.500V24H8z"/><path fill="#fff6ea" d="M5 4.500h22l2.500 8.500a3.400 3.400 0 01-6.700 1 3.400 3.400 0 01-6.800 0 3.400 3.400 0 01-6.800 0 3.400 3.400 0 01-6.700-1z"/><path fill="#e8283f" stroke-width="1.200" d="M9.500 4.500h4.300L12.600 14a3.400 3.400 0 01-3.400 2.600A3.400 3.400 0 017 14zM18.200 4.500h4.300L25 14a3.400 3.400 0 01-5.600.8l-.8-.8z"/></svg>Mağaza</button>
+  <button type="button" data-t="karakter"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#2f8df0" d="M11 4L4.500 7.500 1.800 15.500l5 1.700V28.500h18.400V17.200l5-1.700-2.700-8L21 4a5.200 5.200 0 01-10 0z"/><path fill="#1d62b8" stroke="none" d="M8 24.200h16v3.200H8z"/><path fill="#ffce3a" stroke-width="1.500" d="M16 11.800l1.800 3.700 4 .5-2.900 2.800.7 4-3.600-1.900-3.600 1.900.7-4-2.900-2.800 4-.5z"/></svg>Karakterim</button>
+  <button type="button" data-t="defter"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#27a567" d="M8 3.500h19v25H8z"/><path fill="#1a7d4b" stroke="none" d="M9 4.500h3.200v23H9z"/><path fill="#fff6ea" stroke-width="1.600" d="M15 8.500h9v6h-9z"/><path fill="none" stroke-width="1.700" d="M17 11.500h5"/><path fill="#ffce3a" stroke-width="1.500" d="M20 28.500v-7.500h4v7.500l-2-1.600z"/><path fill="none" stroke="#f0ece6" stroke-width="4.200" d="M5.500 8.500h5M5.500 14h5M5.500 19.500h5M5.500 25h5"/><path fill="none" stroke-width="1.300" d="M5 6.700h5.500M5 10.300h5.500M5 12.200h5.500M5 15.800h5.500M5 17.700h5.500M5 21.300h5.500M5 23.200h5.500M5 26.800h5.500"/></svg>Defter</button>
+  <button type="button" data-t="savas"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#e8283f" d="M10 5.500C15 2 24 2.500 26.800 8c2 4.200.7 8.700-3.300 12v3.500h-12V19C6 15.500 4.500 9.500 10 5.500z"/><path fill="#ff6d78" stroke="none" d="M13 6.300c3-1.600 7.300-1.500 9.600.2-3 .2-6.300.7-9.200 2.200z"/><path fill="none" d="M7.300 13c3 3 7.700 2.500 9.200-1.500"/><path fill="#fff6ea" d="M10 23.500h15v5H10z"/><path fill="none" stroke-width="1.500" d="M15 23.500v5M20 23.500v5"/></svg>Rakipler</button>
 </nav>
 </body>
 </html>
